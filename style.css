@@ -13,3 +13,12 @@
 .downloads{display:flex;flex-wrap:wrap;gap:10px}.download.mac-download{color:#783b64;background:#fff8fc;border:1px solid #d5b6cb}.install ol+h3{margin-top:20px}footer{flex-wrap:wrap;gap:14px}img{max-width:100%}@media(max-width:480px){.downloads{flex-direction:column}.downloads a{text-align:center}.brand,nav a{min-height:44px;display:inline-flex;align-items:center}}
 
 footer .community{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}footer .community a{padding:5px 0;overflow-wrap:anywhere}
+
+.story,.install{display:block;padding-block:clamp(28px,4vw,48px)}
+.story h2,.install h2{font-size:clamp(1.9rem,3.8vw,3rem);margin-bottom:20px;line-height:1.13}
+.story .items,.platform-guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.platform-guides{grid-template-columns:repeat(2,minmax(0,1fr))}
+.story .items article,.platform-guides article{border:1px solid #e8d9e3;border-radius:16px;padding:clamp(16px,2vw,24px);background:#fff}
+.platform-guides h3{margin:0 0 10px}.platform-guides li:last-child{padding-bottom:0}.platform-guides .note{margin-top:12px}
+.brand img{border-radius:22%}
+@media(max-width:720px){.story .items,.platform-guides{grid-template-columns:1fr;gap:10px}.story h2,.install h2{margin-bottom:14px}}
