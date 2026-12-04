@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andyrebornn.github.io/voicebloom/sitemap.xml
