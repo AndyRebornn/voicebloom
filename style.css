@@ -11,3 +11,5 @@
 @media(max-width:550px){header{flex-wrap:wrap;gap:8px}header nav{flex-wrap:wrap}}
 
 .downloads{display:flex;flex-wrap:wrap;gap:10px}.download.mac-download{color:#783b64;background:#fff8fc;border:1px solid #d5b6cb}.install ol+h3{margin-top:20px}footer{flex-wrap:wrap;gap:14px}img{max-width:100%}@media(max-width:480px){.downloads{flex-direction:column}.downloads a{text-align:center}.brand,nav a{min-height:44px;display:inline-flex;align-items:center}}
+
+footer .community{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}footer .community a{padding:5px 0;overflow-wrap:anywhere}
