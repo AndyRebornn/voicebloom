@@ -1,0 +1,65 @@
+name: Test Windows in-app update
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install latest signed release over a test launcher
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $release = Invoke-RestMethod https://api.github.com/repos/AndyRebornn/voicebloom/releases/latest
+          $version = $release.tag_name.TrimStart('v')
+          $asset = $release.assets | Where-Object name -eq 'Voice-Bloom-Windows-x64.zip'
+          Invoke-WebRequest $asset.browser_download_url -OutFile app.zip
+          Expand-Archive app.zip package
+          $hostExe = (Resolve-Path 'package/Voice Bloom.exe').Path
+          $target = Join-Path $PWD 'previous.exe'
+          Add-Type -TypeDefinition 'public class Previous { public static void Main(string[] args) { if (args.Length == 1 && args[0] == "--version") System.Console.Write("4.6"); } }' -OutputAssembly $target -OutputType ConsoleApplication
+          $prep = Start-Process $hostExe -ArgumentList '--refresh' -PassThru -Wait
+          if ($prep.ExitCode -ne 0) { throw 'Could not prepare app' }
+          $dir = Join-Path $env:LOCALAPPDATA 'Voice Bloom'
+          $page = Join-Path $dir 'index.html'
+          $original = (Get-FileHash $page).Hash
+          $fixture = [IO.File]::ReadAllText($page).Replace("const installed = '$version'", "const installed = '4.6'")
+          [IO.File]::WriteAllText($page,$fixture)
+          $testHost = Start-Process $hostExe -ArgumentList "--session `"$target`"" -PassThru
+          try {
+            for ($i=0; $i -lt 40; $i++) {
+              $proc = Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -match '#vb=(127\.0\.0\.1:\d+)~([0-9a-f]{64})' } | Select-Object -First 1
+              if ($proc -and $proc.CommandLine -match '#vb=(127\.0\.0\.1:\d+)~([0-9a-f]{64})') { $address=$Matches[1];$sessionKey=$Matches[2]; break }
+              Start-Sleep -Milliseconds 500
+            }
+            if (!$address) { throw 'Update session failed to launch' }
+            $env:VB_ADDRESS=$address
+            $env:VB_SECRET=$sessionKey
+            $env:VB_PAGE=$page
+            $env:VB_VERSION=$version
+            npm install --no-audit --no-fund playwright-core@1.56.1
+            if ($LASTEXITCODE) { throw 'Could not install browser test tooling' }
+            @'
+            const { chromium } = require('playwright-core');
+            const { pathToFileURL } = require('node:url');
+            (async () => {
+              const browser=await chromium.launch({channel:'msedge',headless:true});
+              try {
+                const tab=await browser.newPage();
+                const app=pathToFileURL(process.env.VB_PAGE);
+                app.hash='vb='+process.env.VB_ADDRESS+'~'+process.env.VB_SECRET;
+                await tab.goto(app.href);
+                await tab.evaluate(()=>localStorage.setItem('test-preservation','saved'));
+                await tab.locator('#updateBanner button').click({timeout:30000});
+                await tab.waitForFunction(v=>document.querySelector('#updateBanner')?.hidden && document.querySelector('#updateSettings [role=status]')?.textContent.includes('latest') && localStorage.getItem('test-preservation')==='saved',process.env.VB_VERSION,{timeout:90000});
+              } finally {await browser.close()}
+            })().catch(err=>{console.error(err.message.replace(/~[a-f0-9]{64}/g,'~[session]'));process.exit(1)});
+            '@ | Set-Content test.cjs
+            node test.cjs
+            if ($LASTEXITCODE) { throw 'In-app update failed in Edge' }
+            if ((Get-FileHash $target).Hash -ne (Get-FileHash $hostExe).Hash) { throw 'Executable was not updated' }
+            if ((Get-FileHash $page).Hash -ne $original) { throw 'New interface was not installed' }
+            Write-Output "Verified signed installation and reload of $version."
+          } finally { Stop-Process -Id $testHost.Id -ErrorAction SilentlyContinue }
