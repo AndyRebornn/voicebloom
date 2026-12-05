@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>TransVoiceLessons exercise preview</title>
+<style>html,body,iframe{border:0;margin:0;width:100%;height:100%;display:block;background:#211b24}</style></head>
+<body><script>
+const chapters = {listen:[173,389],slide:[469,606],imitate:[719,809]};
+const chapter = new URLSearchParams(location.search).get('chapter');
+if (Object.hasOwn(chapters,chapter)) {
+    const [start,end] = chapters[chapter];
+    const player = document.createElement('iframe');
+    player.title = 'TransVoiceLessons';
+    player.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.src = 'https://www.youtube-nocookie.com/embed/1PNnBRBfOVY?playsinline=1&autoplay=1&start='+start+'&end='+end;
+    document.body.append(player);
+}
+</script></body></html>
