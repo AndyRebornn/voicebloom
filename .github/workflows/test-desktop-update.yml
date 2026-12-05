@@ -19,7 +19,9 @@ jobs:
           Expand-Archive app.zip package
           $hostExe = (Resolve-Path 'package/Voice Bloom.exe').Path
           $target = Join-Path $PWD 'previous.exe'
-          Add-Type -TypeDefinition 'public class Previous { public static void Main(string[] args) { if (args.Length == 1 && args[0] == "--version") System.Console.Write("4.6"); } }' -OutputAssembly $target -OutputType ConsoleApplication
+          'public class Previous { public static void Main(string[] args) { if (args.Length == 1 && args[0] == "--version") System.Console.Write("4.6"); } }' | Set-Content previous.cs
+          & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo "/out:$target" previous.cs
+          if ($LASTEXITCODE) { throw 'Could not compile fixture' }
           $prep = Start-Process $hostExe -ArgumentList '--refresh' -PassThru -Wait
           if ($prep.ExitCode -ne 0) { throw 'Could not prepare app' }
           $dir = Join-Path $env:LOCALAPPDATA 'Voice Bloom'
@@ -56,7 +58,7 @@ jobs:
                 await tab.waitForFunction(v=>document.querySelector('#updateBanner')?.hidden && document.querySelector('#updateSettings [role=status]')?.textContent.includes('latest') && localStorage.getItem('test-preservation')==='saved',process.env.VB_VERSION,{timeout:90000});
               } finally {await browser.close()}
             })().catch(err=>{console.error(err.message.replace(/~[a-f0-9]{64}/g,'~[session]'));process.exit(1)});
-            '@ | Set-Content test.cjs
+          '@ | Set-Content test.cjs
             node test.cjs
             if ($LASTEXITCODE) { throw 'In-app update failed in Edge' }
             if ((Get-FileHash $target).Hash -ne (Get-FileHash $hostExe).Hash) { throw 'Executable was not updated' }
