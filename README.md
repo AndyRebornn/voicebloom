@@ -27,6 +27,8 @@ Designed with the transgender and gender-diverse community in mind, Voice Bloom 
 
 Whether you're just beginning your voice feminization journey or have already been practicing for some time, Voice Bloom helps you build a consistent routine and discover a voice that feels more like you.
 
+Version 5.1.0 adds optional account sync. Sign in from **Settings → Account and cloud sync** to sync your journal, pitch summaries, goals and preferences. Recording uploads require separate consent for each clip.
+
 ## ✨ Features
 
 - **Structured voice training** — A 12-week training programme divided into six phases.
