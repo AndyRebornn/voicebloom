@@ -139,3 +139,5 @@ Never force your voice. If you experience pain, discomfort or persistent vocal f
 Made with care for the community. 🏳️‍⚧️
 
 </div>
+
+Desktop release 5.1.1 fixes the live pitch chart and updates the account form. After sign-in, Settings shows the account and sync controls.
