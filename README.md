@@ -29,6 +29,8 @@ Whether you're just beginning your voice feminization journey or have already be
 
 Version 5.1.0 adds optional account sync. Sign in from **Settings → Account and cloud sync** to sync your journal, pitch summaries, goals and preferences. Recording uploads require separate consent for each clip.
 
+An Android 8+ preview is also available. Download the APK on your phone and open it from Files. [VoiceBloom for Android 0.1.0](https://github.com/AndyRebornn/voicebloom/releases/download/android-v0.1.0/VoiceBloom-Android-test.apk)
+
 ## ✨ Features
 
 - **Structured voice training** — A 12-week training programme divided into six phases.
