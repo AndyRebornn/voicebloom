@@ -1,0 +1,37 @@
+name: Build and verify Windows installer
+on:
+  push:
+    paths:
+      - Voice-Bloom-Windows-x64.zip
+      - installer/windows.iss
+      - .github/workflows/build-windows-setup.yml
+permissions:
+  contents: read
+jobs:
+  setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile setup and test per-user install and uninstall
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive Voice-Bloom-Windows-x64.zip installer/payload
+          $exe = (Resolve-Path 'installer/payload/Voice Bloom.exe').Path
+          $version = (& $exe --version | Out-String).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid payload version' }
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $compiler "/DAppVersion=$version" installer/windows.iss
+          if ($LASTEXITCODE) { throw 'Installer compilation failed' }
+          $setup = (Resolve-Path installer/Output/Voice-Bloom-Windows-Setup-x64.exe).Path
+          $target = "$env:LOCALAPPDATA\Programs\Voice Bloom"
+          $result = Start-Process $setup -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($result.ExitCode -or (Get-FileHash "$target\Voice Bloom.exe").Hash -ne (Get-FileHash $exe).Hash) { throw 'Installation failed' }
+          $menu = [Environment]::GetFolderPath('Programs')
+          if (!(Test-Path "$menu\Voice Bloom.lnk")) { throw 'Start menu shortcut missing' }
+          $result = Start-Process "$target\unins000.exe" -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($result.ExitCode -or (Test-Path "$target\Voice Bloom.exe")) { throw 'Uninstall failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup
+          path: installer/Output/Voice-Bloom-Windows-Setup-x64.exe
