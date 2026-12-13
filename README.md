@@ -57,19 +57,17 @@ Download the latest version for your operating system.
 
 | Platform | Requirements | Download |
 | --- | --- | --- |
-| Windows | Windows 10/11, x64, Microsoft Edge | [Download](https://andyrebornn.github.io/voicebloom/) |
+| Windows | Windows 10/11, x64, Edge, Chrome or Brave | [Download](https://andyrebornn.github.io/voicebloom/) |
 | macOS | macOS 12+, Apple Silicon | [Download](https://andyrebornn.github.io/voicebloom/) |
 
 ## 🚀 Installation
 
 ### Windows
 
-1. Download the Windows ZIP file.
-2. Extract its contents.
-3. Open `Voice Bloom.exe`.
-4. Start your voice training journey!
+1. Download [Voice Bloom Setup for Windows](https://github.com/AndyRebornn/voicebloom/releases/latest/download/Voice-Bloom-Windows-Setup-x64.exe) in your preferred browser.
+2. Open the installer, click **Install**, then launch Voice Bloom from the Start menu.
 
-The application opens in its own Microsoft Edge window. Windows SmartScreen may display a warning because the application is unsigned.
+Windows SmartScreen may display a warning because the application is unsigned.
 
 ### macOS
 
