@@ -80,3 +80,4 @@ footer { border-top:1px solid var(--line); background:var(--soft); font-size:.9r
     .reveal { animation:appear .3s ease-out }
     @keyframes appear { from { opacity:.4; transform:translateY(7px) } to { opacity:1; transform:none } }
 }
+.store-link { align-self:center; font-size:.9rem; font-weight:650; padding:3px 8px }

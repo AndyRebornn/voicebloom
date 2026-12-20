@@ -16,7 +16,7 @@ TEXT = {
         "eyebrow":"Voice practice · Windows, macOS & Android",
         "hero":"Your voice, <em>your pace.</em>",
         "lead":"Build a comfortable practice routine with short guided exercises, a live pitch monitor and a private voice journal.",
-        "cta":"Choose your download", "notes":"Release notes", "current":"Desktop",
+        "cta":"Choose your download", "notes":"Release notes", "current":"Desktop", "store":"Microsoft Store",
         "caption":"Voice Bloom training workspace",
         "downloadTitle":"Download Voice Bloom", "downloadIntro":"Choose the version for your device.",
         "platforms":[
@@ -46,7 +46,7 @@ TEXT = {
         "eyebrow":"Hlasový tréning · Windows, macOS a Android",
         "hero":"Tvoj hlas, <em>tvoje tempo.</em>",
         "lead":"Vytvor si pohodlný tréning s krátkymi vedenými cvikmi, živým monitorom výšky a súkromným hlasovým denníkom.",
-        "cta":"Vybrať verziu", "notes":"Poznámky k vydaniu", "current":"Počítač",
+        "cta":"Vybrať verziu", "notes":"Poznámky k vydaniu", "current":"Počítač", "store":"Microsoft Store",
         "caption":"Tréningový priestor Voice Bloom",
         "downloadTitle":"Stiahnuť Voice Bloom", "downloadIntro":"Vyber si verziu pre svoje zariadenie.",
         "platforms":[
@@ -79,7 +79,8 @@ def page(lang):
     for i, (name, detail, action, asset) in enumerate(t["platforms"]):
         url = f"{RELEASES}/download/android-v{ANDROID}/{asset}" if i == 2 else f"{RELEASES}/download/v{DESKTOP}/{asset}"
         version = ANDROID if i == 2 else DESKTOP
-        cards.append(f'<article class="download-card"><span class="platform-icon" aria-hidden="true">{["⊞","◉","▣"][i]}</span><h3>{e(name)}</h3><p>{e(detail)}</p><span class="version">{version}</span><a class="button" href="{url}" download>{e(action)} <span aria-hidden="true">↓</span></a></article>')
+        extra = f'<a class="store-link" href="https://apps.microsoft.com/detail/9P48KKDJ2CQ6">{e(t["store"])} ↗</a>' if i == 0 else ""
+        cards.append(f'<article class="download-card"><span class="platform-icon" aria-hidden="true">{["⊞","◉","▣"][i]}</span><h3>{e(name)}</h3><p>{e(detail)}</p><span class="version">{version}</span><a class="button" href="{url}" download>{e(action)} <span aria-hidden="true">↓</span></a>{extra}</article>')
     steps = "".join(f'<article><span class="step-number">{n}</span><h3>{e(title)}</h3><p>{e(text)}</p></article>' for n,title,text in t["steps"])
     guides = "".join(f'<details><summary>{e(name)}</summary><ol>' + "".join(f'<li>{e(item)}</li>' for item in items) + '</ol></details>' for name,items in t["guides"])
     nav = "".join(f'<a href="{href}">{e(label)}</a>' for href,label in zip(["#downloads","#practice","#install","privacy.html"],t["nav"]))

@@ -4,6 +4,7 @@ Public landing page and downloads for Voice Bloom.
 
 - [Website](https://andyrebornn.github.io/voicebloom/)
 - [Slovenská stránka](https://andyrebornn.github.io/voicebloom/sk.html)
+- [Microsoft Store listing](https://apps.microsoft.com/detail/9P48KKDJ2CQ6)
 - [Downloads and release notes](https://github.com/AndyRebornn/voicebloom/releases)
 - [Privacy policy](https://andyrebornn.github.io/voicebloom/privacy.html)
 
